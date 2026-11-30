@@ -1,0 +1,444 @@
+<title>WD Design Criativo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* WD Design Criativo — mural estilo Pinterest com a marca do estúdio:
+   preto profundo, verde neon da caneta, grid masonry de referências.
+   Tema escuro como padrão (a marca é preta).
+   Tokens:
+   --bg preto quentinho, --accent verde da logo, --display Bricolage Grotesque */
+:root {
+  --bg: #000000;
+  --fg: #f2f5f2;
+  --muted: #8fa39a;
+  --surface: #0a0d0c;
+  --line: #202824;
+  --search: #000000;
+  --accent: #3ddc84;
+  --accent-ink: #04170c;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #ffffff; --fg: #17171d; --muted: #6a6a75; --surface: #ffffff;
+  --line: #e7e7ee; --accent: #0c7a43; --accent-ink: #ffffff; --search: #f2f4f3;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --bg: #ffffff; --fg: #17171d; --muted: #6a6a75; --surface: #ffffff;
+  --line: #e7e7ee; --accent: #0c7a43; --accent-ink: #ffffff; --search: #f2f4f3;
+  color-scheme: light;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; padding: 0; }
+body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- header ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.logo { display: flex; align-items: center; gap: 10px; flex: none; }
+.logo img { width: 40px; height: 40px; object-fit: contain; }
+.logo span { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.3px; color: var(--fg); }
+.logo span i { color: var(--accent); font-style: normal; }
+.h-search {
+  flex: 1; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px;
+  background: var(--search); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 10px 9px 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.h-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.15), 0 0 22px rgba(61, 220, 132, 0.18);
+}
+.h-search input { flex: 1; background: none; border: 0; outline: none; color: var(--fg); font: inherit; font-size: 14px; min-width: 0; }
+.h-search input::placeholder { color: var(--muted); }
+.h-search svg { flex: none; color: var(--muted); }
+.h-submit {
+  display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; flex: none;
+}
+.h-submit:hover { filter: brightness(1.05); }
+@media (max-width: 640px) {
+  .h-search:not(.mobile) { display: none; }
+  .h-search.mobile { display: flex; order: 3; width: 100%; max-width: none; padding: 9px 16px; }
+  .h-submit { display: none; }
+  header { flex-wrap: wrap; row-gap: 10px; }
+}
+/* ---------- sub-nav / filtros ---------- */
+.subnav {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 57px); z-index: 25;
+  display: flex; align-items: center; gap: 8px; padding: 10px 0;
+  background: var(--bg); overflow-x: auto; scrollbar-width: none;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  background: transparent; color: var(--muted); border: 1.5px solid var(--line);
+}
+.chip.active { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+
+/* ---------- masonry board ---------- */
+#board { columns: 5; column-gap: 14px; padding: 14px 0 60px; }
+@media (max-width: 1500px) { #board { columns: 4; } }
+@media (max-width: 1080px) { #board { columns: 3; } }
+@media (max-width: 700px) { #board { columns: 2; } }
+.pin { break-inside: avoid; margin: 0 0 14px; position: relative; }
+.pin .art {
+  width: 100%; display: block; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  background-size: cover; background-position: center;
+}
+.pin .ov {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12px; opacity: 0; transition: opacity .15s; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.25) 45%, rgba(0,0,0,.75));
+  color: #fff; text-align: left;
+}
+.pin:hover .ov, .pin:focus-within .ov { opacity: 1; }
+.pin .ov .ov-btn { pointer-events: auto; }
+.ov-top { display: flex; justify-content: flex-end; gap: 8px; }
+.ov-btn {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.94); color: #111;
+}
+.ov-btn:hover { background: #fff; }
+.ov-btn.save { background: var(--accent); color: #fff; width: auto; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.ov-btn.save.is-saved { background: #111; }
+.ov-bottom { display: flex; flex-direction: column; gap: 6px; }
+.ov-title { font-family: var(--display); font-size: 15px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.ov-author { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .95; }
+.ava { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+.empty { text-align: center; color: var(--muted); padding: 80px 0; font-size: 15px; }
+
+/* ---------- modal de pin ---------- */
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,14,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.scrim[hidden] { display: none; }
+.modal {
+  background: var(--surface); color: var(--fg); border-radius: 20px;
+  width: min(920px, 100%); max-height: 92vh; overflow: auto;
+  display: grid; grid-template-columns: minmax(0, 38%) 1fr;
+}
+@media (max-width: 720px) { .modal { grid-template-columns: 1fr; } }
+.m-art { min-height: 280px; }
+.m-info { padding: 28px 28px 32px; min-width: 0; }
+.m-cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.m-title { font-family: var(--display); font-size: clamp(22px, 3.4vw, 30px); font-weight: 700; line-height: 1.2; margin: 8px 0 10px; text-wrap: balance; }
+.m-desc { color: var(--muted); line-height: 1.55; margin: 0 0 20px; }
+.m-author { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.m-author .ava { width: 40px; height: 40px; font-size: 15px; }
+.m-name { font-weight: 600; }
+.m-sub { font-size: 13px; color: var(--muted); }
+.m-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-save {
+  display: flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; border-radius: 999px; padding: 11px 18px;
+}
+.btn-save.is-saved { background: var(--fg); color: var(--bg); }
+.btn-ghost {
+  display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 11px 18px; font-weight: 500;
+}
+.btn-ghost:hover { border-color: var(--fg); }
+.m-count { align-self: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.m-art { position: relative; min-height: 280px; }
+.m-close {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.94); color: #111;
+}
+.m-related { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 20px 28px 28px; }
+.m-related h3 { font-family: var(--display); font-size: 15px; margin: 0 0 14px; font-weight: 700; }
+.rel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 720px) { .rel-grid { grid-template-columns: repeat(2, 1fr); } }
+.rel { border-radius: 14px; overflow: hidden; display: block; width: 100%; }
+.rel .art { width: 100%; display: block; }
+.rel span { display: block; padding: 8px 10px 10px; font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 8px); z-index: 60; opacity: 0; pointer-events: none;
+  background: #111; color: #fff; border-radius: 999px; padding: 11px 20px;
+  font-size: 14px; font-weight: 500; transition: opacity .2s, transform .2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- botão baixar ---------- */
+.btn-download {
+  display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--accent);
+  color: var(--accent); border-radius: 999px; padding: 11px 18px; font-weight: 600;
+}
+.btn-download:hover { background: var(--accent); color: var(--accent-ink); }
+</style>
+
+<header>
+  <div class="logo">
+    <img src="wd-logo.png" alt="" width="40" height="40">
+    <span>WD <i>Design</i> Criativo</span>
+  </div>
+  <div class="h-search" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="searchInput" placeholder="Buscar fotos, ideias, designs..." aria-label="Buscar">
+  </div>
+  <button class="h-submit" id="searchBtn" aria-label="Buscar">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>Buscar</span>
+  </button>
+  <div class="h-search mobile" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="searchInputM" placeholder="Buscar" aria-label="Buscar (celular)" style="flex:1;background:none;border:0;outline:none;color:var(--fg);font:inherit;font-size:14px">
+  </div>
+</header>
+
+<nav class="subnav" id="chips" aria-label="Filtros"></nav>
+
+<main id="board" aria-label="Mural de pins"></main>
+
+<div class="scrim" id="pinModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- dados ---------- */
+// [fundo, cor, sombra]
+const PINS = [
+];
+
+/* ---------- estado ---------- */
+function load(k, f) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } }
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let saved = new Set(load("wd.saved", []));
+let custom = load("wd.custom", []);
+let state = { media: "all", q: "" };
+
+const allPins = () => custom.concat(PINS);
+const findPin = id => allPins().find(p => p.id === id);
+
+/* ---------- arte gerada ---------- */
+function artBG(pin) {
+  if (pin.img) return "url(" + pin.img + ") center / cover no-repeat";
+  const [a, b, c] = pin.pal;
+  switch (pin.pat) {
+    case 0: return "radial-gradient(circle at 72% 26%, " + a + " 0 24%, transparent 24%), radial-gradient(circle at 22% 78%, " + b + " 0 18%, transparent 18%), linear-gradient(150deg, " + c + ", " + b + ")";
+    case 1: return "conic-gradient(from 210deg at 58% 42%, " + c + ", " + b + ", " + a + ", " + c + ")";
+    case 2: return "repeating-linear-gradient(45deg, " + a + " 0 18px, " + b + " 18px 36px)";
+    case 3: return "linear-gradient(" + a + " 0 0), linear-gradient(160deg, " + b + ", " + c + ")";
+    case 4: return "repeating-radial-gradient(circle at 50% 118%, " + a + " 0 14px, " + b + " 14px 28px)";
+    default: return "conic-gradient(" + b + " 0 25%, " + c + " 0 50%, " + a + " 0 75%, " + b + " 0)";
+  }
+}
+const AVA_COLORS = ["#c94f3d", "#3d7bc9", "#4f8a3d", "#8a5fc9", "#c98f3d", "#3d96a8", "#a83d6e", "#5f7a3d"];
+function avaColor(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) | 0; return AVA_COLORS[Math.abs(h) % AVA_COLORS.length]; }
+function avaHTML(name, size) {
+  const extra = size === "lg" ? "width:40px;height:40px;font-size:15px;" : "";
+  return '<span class="ava" style="' + extra + "background:" + avaColor(name) + '">' + esc(name[0].toUpperCase()) + "</span>";
+}
+function fmt(n) { return n < 1000 ? String(n) : (n / 1000).toFixed(1).replace(".", ",") + " mil"; }
+
+/* ---------- board ---------- */
+function pinMedia(p) { return p.img && p.v ? "video" : "image"; }
+function visiblePins() {
+  let list = allPins();
+  if (state.media !== "all") list = list.filter(p => pinMedia(p) === state.media);
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    list = list.filter(p => (p.t + " " + p.d + " " + p.cat + " " + p.a).toLowerCase().includes(q));
+  }
+  return list;
+}
+function pinHTML(p) {
+  const isS = saved.has(p.id);
+  const art = pinMedia(p) === "video"
+    ? '<video class="art" style="aspect-ratio:' + (p.r || "4/5") + ';width:100%;display:block;object-fit:cover;cursor:pointer" muted playsinline loop autoplay src="' + p.img + '" aria-label="Ver ' + esc(p.t) + '"></video>'
+    : '<div class="art" style="aspect-ratio:' + (p.r || "4/5") + ";background-image:" + artBG(p) + ';cursor:pointer" role="button" tabindex="0" aria-label="Ver ' + esc(p.t) + '"></div>';
+  return '<article class="pin" data-id="' + p.id + '">' +
+    art +
+    '<div class="ov" aria-hidden="true">' +
+      '<div class="ov-top">' +
+        '<button class="ov-btn" data-act="link" title="Copiar link" aria-label="Copiar link do pin">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.6M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.32-1.32"/></svg>' +
+        "</button>" +
+        '<button class="ov-btn save' + (isS ? " is-saved" : "") + '" data-act="save">' + (isS ? "Salvo" : "Salvar") + "</button>" +
+      "</div>" +
+      '<div class="ov-bottom">' +
+        '<div class="ov-title">' + esc(p.t) + "</div>" +
+        '<div class="ov-author">' + avaHTML(p.a, "sm") + "<span>" + esc(p.a) + "</span></div>" +
+      "</div>" +
+    "</div>" +
+  "</article>";
+}
+function renderBoard() {
+  const list = visiblePins();
+  $("#board").innerHTML = list.length
+    ? list.map(pinHTML).join("")
+    : '<div class="empty" style="column-span:all">Nada por aqui com essa busca. Tente outra palavra.</div>';
+}
+$("#board").addEventListener("click", e => {
+  const pin = e.target.closest(".pin"); if (!pin) return;
+  const id = pin.dataset.id;
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    if (act.dataset.act === "save") { toggleSave(id); renderBoard(); if (currentModal === id) openModal(id); }
+    else if (act.dataset.act === "link") copyLink(id);
+    return;
+  }
+  openModal(id);
+});
+$("#board").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const art = e.target.closest(".pin .art");
+  if (!art) return;
+  e.preventDefault();
+  openModal(art.parentElement.dataset.id);
+});
+
+/* ---------- salvar ---------- */
+function toggleSave(id) {
+  if (saved.has(id)) { saved.delete(id); toast("Removido dos salvos"); }
+  else { saved.add(id); toast("Salvo na sua prancha"); }
+  store("wd.saved", [...saved]);
+}
+
+/* ---------- modal do pin ---------- */
+let currentModal = null;
+function openModal(id) {
+  const p = findPin(id); if (!p) return;
+  currentModal = id;
+  const isS = saved.has(id);
+  const related = PINS.concat(custom).filter(x => x.cat === p.cat && x.id !== id).slice(0, 4);
+  const m = $("#pinModal .modal");
+  m.innerHTML =
+    '<button class="m-close" id="mClose" aria-label="Fechar">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+    "</button>" +
+    '<div class="m-art" style="' + (pinMedia(p) === "video" ? "" : "background-image:" + artBG(p) + ";") + 'min-height:280px;height:100%">' +
+      (pinMedia(p) === "video" ? '<video controls playsinline autoplay muted style="width:100%;height:100%;object-fit:cover" src="' + p.img + '"></video>' : "") +
+    "</div>" +
+    '<div class="m-info">' +
+      '<div class="m-cat">' + esc(p.cat) + "</div>" +
+      '<h2 class="m-title" id="mTitle">' + esc(p.t) + "</h2>" +
+      '<p class="m-desc">' + esc(p.d) + "</p>" +
+      '<div class="m-author">' + avaHTML(p.a, "lg") + "<div><div class=\"m-name\">" + esc(p.a) + '</div><div class="m-sub">' + fmt(p.s + (isS ? 1 : 0)) + " salves</div></div></div>" +
+      '<div class="m-actions">' +
+        '<button class="btn-save' + (isS ? " is-saved" : "") + '" id="mSave">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> ' + (isS ? "Salvo" : "Salvar") +
+        "</button>" +
+        '<button class="btn-ghost" id="mLink">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.6M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.32-1.32"/></svg> Copiar link' +
+        "</button>" +
+        (p.img ? '<button class="btn-download" id="mDownload">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg> Baixar' +
+        "</button>" : "") +
+        '<span class="m-count">' + fmt(p.s + (isS ? 1 : 0)) + " pessoas salvaram</span>" +
+      "</div>" +
+    "</div>" +
+    (related.length ? '<div class="m-related"><h3>Pins parecidos</h3><div class="rel-grid">' +
+      related.map(x => '<button class="rel" data-id="' + x.id + '"><span class="art" style="aspect-ratio:' + (x.r || "4/5") + ";background-image:" + artBG(x) + '"></span><span>' + esc(x.t) + "</span></button>").join("") +
+      "</div></div>" : "") ;
+  m.querySelector("#mClose").onclick = closeModal;
+  m.querySelector("#mSave").onclick = () => { toggleSave(id); openModal(id); };
+  m.querySelector("#mLink").onclick = () => copyLink(id);
+  const mDl = m.querySelector("#mDownload");
+  if (mDl) mDl.onclick = () => downloadPin(p);
+  m.querySelectorAll(".rel").forEach(b => { b.onclick = () => openModal(b.dataset.id); });
+  $("#pinModal").hidden = false;
+  m.querySelector("#mClose").focus();
+}
+function closeModal() { $("#pinModal").hidden = true; currentModal = null; }
+$("#pinModal").addEventListener("click", e => { if (e.target.id === "pinModal") closeModal(); });
+
+function copyLink(id) {
+  const url = location.href.split("#")[0] + "#" + id;
+  const done = () => toast("Link copiado");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => { window.prompt("Copie o link:", url); });
+  } else { window.prompt("Copie o link:", url); }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#pinModal").hidden) closeModal();
+});
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ---------- baixar ---------- */
+function downloadPin(p) {
+  if (!p.img) { toast("Sem arquivo para baixar"); return; }
+  const a = document.createElement("a");
+  a.href = p.img;
+  a.download = p.t.replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-") + (pinMedia(p) === "video" ? ".mp4" : ".jpg");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("Baixando...");
+}
+
+/* ---------- chips de categoria ---------- */
+const CHIP_LABELS = { all: "Tudo", video: "Vídeo" };
+function renderChips() {
+  const el = $("#chips");
+  const items = [{ id: "all", label: "Tudo" }, { id: "video", label: "Vídeo" }];
+  el.innerHTML = items.map(i =>
+    '<button class="chip' + (state.media === i.id ? " active" : "") + '" data-cat="' + i.id + '">' + i.label + "</button>"
+  ).join("");
+}
+$("#chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const id = c.dataset.cat;
+  if (id === "all") { state.media = "all"; }
+  else { state.media = id; }
+  renderChips(); renderBoard();
+});
+
+/* ---------- busca ---------- */
+function doSearch() {
+  const q = ($("#searchInput").value || "").trim();
+  state.q = q.toLowerCase();
+  renderBoard();
+}
+$("#searchInput").addEventListener("input", doSearch);
+$("#searchInput").addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
+$("#searchInputM").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderBoard(); });
+$("#searchBtn").addEventListener("click", doSearch);
+
+/* ---------- início ---------- */
+renderChips();
+renderBoard();
+const hash = location.hash.replace(/^#/, "");
+if (hash && findPin(hash)) openModal(hash);
+window.addEventListener("hashchange", () => {
+  const h = location.hash.replace(/^#/, "");
+  if (h && findPin(h)) openModal(h);
+  else if (currentModal) closeModal();
+});
+</script>
